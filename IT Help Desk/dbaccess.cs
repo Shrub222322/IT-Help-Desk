@@ -55,5 +55,33 @@ namespace IT_Help_Desk
                 MessageBox.Show($"Error initializing database: {ex.Message}");
             }
         }
+
+
+
+
+
+
+        public string PullRole()
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT Role FROM Users WHERE Key = (SELECT Key FROM Login ORDER BY UserId DESC LIMIT 1);";
+                    
+
+
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error pulling role from database: {ex.Message}");
+            }
+            return string.Empty;
+        }
     }
 }
