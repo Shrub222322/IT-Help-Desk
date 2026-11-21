@@ -83,5 +83,39 @@ namespace IT_Help_Desk
             }
             return string.Empty;
         }
-    }
+
+		public void AddTicket(string description,string ticketType)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText =
+				@"
+        INSERT INTO Tickets
+        (
+            OpenedTime,
+            Description,
+            TicketType,
+            TicketStatus
+        )
+        VALUES
+        (
+            $time,
+            $description,
+            $type,
+            'Open'
+        )
+        ";
+
+				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$description", description);
+				command.Parameters.AddWithValue("$type", ticketType);
+
+				command.ExecuteNonQuery();
+			}
+		}
+	}
 }
