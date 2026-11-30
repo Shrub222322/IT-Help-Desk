@@ -55,12 +55,6 @@ namespace IT_Help_Desk
                 MessageBox.Show($"Error initializing database: {ex.Message}");
             }
         }
-
-
-
-
-
-
         public string PullRole()
         {
             try
@@ -85,5 +79,97 @@ namespace IT_Help_Desk
             }
             return string.Empty;
         }
-    }
+
+		public void AddTicket(string description,string ticketType)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText =
+				@"
+        INSERT INTO Tickets
+        (
+            OpenedTime,
+            Description,
+            TicketType,
+            TicketStatus
+        )
+        VALUES
+        (
+            $time,
+            $description,
+            $type,
+            'Open'
+        )
+        ";
+
+				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$description", description);
+				command.Parameters.AddWithValue("$type", ticketType);
+
+				command.ExecuteNonQuery();
+			}
+		}
+
+		public void AddUser(string username, string key, string salt)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText =
+				@"INSERT INTO Login (UserName, Key, Salt)
+          VALUES (@username, @key, @salt);";
+
+				command.Parameters.AddWithValue("@username", username);
+				command.Parameters.AddWithValue("@key", key);
+				command.Parameters.AddWithValue("@salt", salt);
+
+				command.ExecuteNonQuery();
+			}
+		}
+
+		public string? GetKey(string username)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText =
+				@"SELECT Key
+          FROM Login
+          WHERE UserName = @username;";
+
+				command.Parameters.AddWithValue("@username", username);
+
+				return command.ExecuteScalar()?.ToString();
+			}
+		}
+
+		public string? GetSalt(string username)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText =
+				@"SELECT Salt
+          FROM Login
+          WHERE UserName = @username;";
+
+				command.Parameters.AddWithValue("@username", username);
+
+				return command.ExecuteScalar()?.ToString();
+			}
+		}
+	}
 }
