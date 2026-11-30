@@ -20,16 +20,16 @@ namespace IT_Help_Desk
                 string encodedSalt = Convert.ToBase64String(salt);
                 string encodedKey = Convert.ToBase64String(key);
 
-                DB DBAccess = new DB();
-                DBAccess.AddUser(Username, encodedKey, encodedSalt);
-            }
+				DBAccess dbAccess = new DBAccess();
+				dbAccess.AddUser(Username, encodedKey, encodedSalt);
+			}
         }
         public bool ValidateUser(string username, string password)
         {
-            DB DBAccess = new DB();
-            string key = DBAccess.GetKey(username);
-            string salt = DBAccess.GetSalt(username);
-            if (key == null || salt == null)
+			DBAccess dbAccess = new DBAccess();
+			string key = dbAccess.GetKey(username);
+			string salt = dbAccess.GetSalt(username);
+			if (key == null || salt == null)
             {
                 return false;
             }
