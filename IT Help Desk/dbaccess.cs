@@ -70,10 +70,12 @@ namespace IT_Help_Desk
                     connection.Open();
                     var command = connection.CreateCommand();
                     command.CommandText = @"SELECT Role FROM Users WHERE Key = (SELECT Key FROM Login ORDER BY UserId DESC LIMIT 1);";
-                    
-
-
-
+                    //FOR THE LOVE OF GOD SAVE THE NAMES AS ADMIN, TECH OR EMPLOYEE.
+                    var result = command.ExecuteScalar()?.ToString();
+                    if (result != null)
+                    {
+                        return result;
+                    }
 
                 }
             }

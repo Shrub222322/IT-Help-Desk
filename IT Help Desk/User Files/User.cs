@@ -6,10 +6,10 @@ namespace IT_Help_Desk
 {
     public abstract class User
     {
-
+        DBAccess dbAccess = new DBAccess();
         public User(string UserType)
         {
-              this.UserType = UserType;
+              this.UserType = dbAccess.PullRole();
              //setup this here using database
         }
 
