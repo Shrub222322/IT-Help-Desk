@@ -1,10 +1,28 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
 namespace IT_Help_Desk
 {
-    public partial class Form1 : Form
+    public partial class TicketForm : Form
     {
-        public Form1()
+        public TicketForm()
         {
             InitializeComponent();
+        }
+
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void helpToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("For further assistance, please contact:" + Environment.NewLine + "IT Helpdesk - 248-434-5508, helpdeskit@remn.org");
         }
     }
 }
