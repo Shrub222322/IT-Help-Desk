@@ -14,5 +14,11 @@ namespace IT_Help_Desk
         {
             InitializeComponent();
         }
+
+        private void AdminForm_Load(object sender, EventArgs e)
+        {
+           
+
+        }
     }
 }

@@ -14,7 +14,6 @@ namespace IT_Help_Desk
         {
             InitializeComponent();
         }
-
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
 
@@ -23,6 +22,11 @@ namespace IT_Help_Desk
         private void helpToolStripMenuItem_Click(object sender, EventArgs e)
         {
             MessageBox.Show("For further assistance, please contact:" + Environment.NewLine + "IT Helpdesk - 248-434-5508, helpdeskit@remn.org");
+        }
+
+        private void TicketForm_Load(object sender, EventArgs e)
+        {
+           
         }
     }
 }

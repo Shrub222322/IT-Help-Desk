@@ -10,7 +10,7 @@ namespace IT_Help_Desk
 {
     internal class PasswordHashing
     {
-        public void PasswordHashAndStore(string Username, string password)
+        public void PasswordHashAndStore(string Username, string password, string UserType, string Name)
         {
             using (var deriveBytes = new Rfc2898DeriveBytes(password, 32))
             {
@@ -21,7 +21,7 @@ namespace IT_Help_Desk
                 string encodedKey = Convert.ToBase64String(key);
 
 				DBAccess dbAccess = new DBAccess();
-				dbAccess.AddUser(Username, encodedKey, encodedSalt);
+				dbAccess.AddUser(Username, encodedKey, encodedSalt, UserType,Name);
 			}
         }
         public bool ValidateUser(string username, string password)

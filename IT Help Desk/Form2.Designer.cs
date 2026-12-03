@@ -166,6 +166,7 @@
             Controls.Add(listBox1);
             Name = "AdminForm";
             Text = "OpenCloseForm";
+            Load += AdminForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }

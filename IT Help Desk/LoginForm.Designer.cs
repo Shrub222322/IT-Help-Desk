@@ -44,6 +44,7 @@
             btnLoginOK.TabIndex = 0;
             btnLoginOK.Text = "OK";
             btnLoginOK.UseVisualStyleBackColor = true;
+            btnLoginOK.Click += btnLoginOK_Click;
             // 
             // label1
             // 

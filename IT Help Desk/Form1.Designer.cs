@@ -164,6 +164,7 @@
             MainMenuStrip = menuStrip1;
             Name = "TicketForm";
             Text = "Problem Ticket";
+            Load += TicketForm_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

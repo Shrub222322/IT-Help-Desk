@@ -7,11 +7,36 @@ namespace IT_Help_Desk
 {
     internal class DBAccess
     {
-        private const string connnectionString = "Data Source=POS.db";
+        private const string connnectionString = "Data Source=POS.db;Foreign Keys=True";
         public DBAccess()
         {
             InitializeDatabase();
         }
+        public void ResetDB()
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"DROP TABLE IF EXISTS Login;";
+                    command.ExecuteNonQuery();
+                    command.CommandText = @"DROP TABLE IF EXISTS Users;";
+                    command.ExecuteNonQuery();
+                    command.CommandText = @"DROP TABLE IF EXISTS Tickets;";
+                    command.ExecuteNonQuery();
+                    command.CommandText = @"DROP TABLE IF EXISTS SessionTime;";
+                    command.ExecuteNonQuery();
+                }
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error resetting database: {ex.Message}");
+            }
+        }
+
         public void InitializeDatabase()
         {
             try
@@ -22,8 +47,8 @@ namespace IT_Help_Desk
                     var command = connection.CreateCommand();
                     command.CommandText = @" CREATE TABLE IF NOT EXISTS Login (
                                            UserId INTEGER PRIMARY KEY AUTOINCREMENT,
-                                           UserName String NOT NULL,
-                                           Key TEXT NOT NULL
+                                           UserName String NOT NULL UNIQUE,
+                                           Key TEXT NOT NULL UNIQUE,
                                            Salt TEXT NOT NULL);";
                     command.ExecuteNonQuery();
                     command.CommandText = @" CREATE TABLE IF NOT EXISTS Users (
@@ -55,7 +80,7 @@ namespace IT_Help_Desk
                 MessageBox.Show($"Error initializing database: {ex.Message}");
             }
         }
-        public string PullRole()
+        public string PullRole(string username)
         {
             try
             {
@@ -63,13 +88,15 @@ namespace IT_Help_Desk
                 {
                     connection.Open();
                     var command = connection.CreateCommand();
-                    command.CommandText = @"SELECT Role FROM Users WHERE Key = (SELECT Key FROM Login ORDER BY UserId DESC LIMIT 1);";
+                    command.CommandText = @"SELECT Role FROM Users WHERE Key = (SELECT Key FROM Login WHERE UserName = @username);";
+                    command.Parameters.AddWithValue("@username", username);
                     //FOR THE LOVE OF GOD SAVE THE NAMES AS ADMIN, TECH OR EMPLOYEE.
                     var result = command.ExecuteScalar()?.ToString();
                     if (result != null)
                     {
                         return result;
                     }
+ 
 
                 }
             }
@@ -114,25 +141,58 @@ namespace IT_Help_Desk
 			}
 		}
 
-		public void AddUser(string username, string key, string salt)
-		{
-			using (var connection = new SqliteConnection(connnectionString))
-			{
-				connection.Open();
+        public void AddUser(string username, string key, string salt, string UserType, string Name)
+        {
 
-				var command = connection.CreateCommand();
+            using (var connection = new SqliteConnection(connnectionString))
+            {
+                connection.Open();
+                var command = connection.CreateCommand();
 
-				command.CommandText =
-				@"INSERT INTO Login (UserName, Key, Salt)
+                command.CommandText = @"SELECT * FROM Login WHERE UserName = @username OR Key = @key;";
+                command.Parameters.AddWithValue("@username", username);
+                command.Parameters.AddWithValue("@key", key);
+                if (command.ExecuteScalar() != null)
+                {
+                    return;
+                }
+
+            }
+
+            using (var connection = new SqliteConnection(connnectionString))
+            {
+                connection.Open();
+
+                var command = connection.CreateCommand();
+
+                command.CommandText =
+                @"INSERT INTO Login (UserName, Key, Salt)
           VALUES (@username, @key, @salt);";
 
-				command.Parameters.AddWithValue("@username", username);
-				command.Parameters.AddWithValue("@key", key);
-				command.Parameters.AddWithValue("@salt", salt);
+                command.Parameters.AddWithValue("@username", username);
+                command.Parameters.AddWithValue("@key", key);
+                command.Parameters.AddWithValue("@salt", salt);
 
-				command.ExecuteNonQuery();
-			}
-		}
+                command.ExecuteNonQuery();
+
+            }
+
+
+
+            using (var connection = new SqliteConnection(connnectionString))
+
+            {
+                connection.Open();
+
+                var command = connection.CreateCommand();
+
+                command.CommandText = @"INSERT INTO Users (Key,Name,Role) VALUES (@key, @name, @role);";
+                command.Parameters.AddWithValue("@key", key);
+                command.Parameters.AddWithValue("@name", Name);
+                command.Parameters.AddWithValue("@role", UserType);
+                command.ExecuteNonQuery();
+            }
+        }
 
 		public string? GetKey(string username)
 		{

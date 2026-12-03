@@ -10,13 +10,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <Compile Remove="Form2 - Copy.cs" />
+    <Compile Remove="Form2 - Copy.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Form2 - Copy.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <EmbeddedResource Remove="Form2 - Copy.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
   </ItemGroup>
 
 </Project>
