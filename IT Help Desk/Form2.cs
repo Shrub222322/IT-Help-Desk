@@ -10,14 +10,16 @@ namespace IT_Help_Desk
 {
     public partial class AdminForm : Form
     {
-        public AdminForm()
+        private Employee PassableEmployee;
+        public AdminForm(Employee ActiveEmp)
         {
             InitializeComponent();
+            PassableEmployee = ActiveEmp;
         }
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
-           
+           MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
 
         }
     }

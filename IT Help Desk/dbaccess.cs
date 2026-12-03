@@ -80,6 +80,35 @@ namespace IT_Help_Desk
                 MessageBox.Show($"Error initializing database: {ex.Message}");
             }
         }
+
+        public string PullName(string username)
+        {
+
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT Name FROM Users WHERE Key = (SELECT Key FROM Login WHERE UserName = @username);";
+                    command.Parameters.AddWithValue("@username", username);
+                    //FOR THE LOVE OF GOD SAVE THE NAMES AS ADMIN, TECH OR EMPLOYEE.
+                    var result = command.ExecuteScalar()?.ToString();
+                    if (result != null)
+                    {
+                        return result;
+                    }
+
+                }
+
+                
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error pulling role from database: {ex.Message}");
+            }
+            return string.Empty;
+        }
         public string PullRole(string username)
         {
             try

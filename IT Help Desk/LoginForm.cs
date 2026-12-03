@@ -19,13 +19,15 @@ namespace IT_Help_Desk
         private void btnLoginOK_Click(object sender, EventArgs e)
         {
             pass.PasswordHashAndStore("Employee", "password", "Employee", "MonkeyV2");
-            pass.PasswordHashAndStore("admin", "password", "Tech", "Monkey");
+            pass.PasswordHashAndStore("Tech", "password", "Tech", "Monkey");
+            pass.PasswordHashAndStore("admin", "password", "Admin", "MonkeyV3");
+            pass.PasswordHashAndStore("ShrubMan", "password", "Admin", "Ryan");
             //DBAccess.ResetDB();
             if (pass.ValidateUser(textBox1.Text, textBox2.Text))
             {
                 this.Hide();
                 string decided = DBAccess.PullRole(textBox1.Text); // return Admin Tech or Employee
-                Decider.Decide(decided);
+                Decider.Decide(decided, textBox1.Text);
                
 
 

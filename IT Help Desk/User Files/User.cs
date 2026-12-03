@@ -33,7 +33,10 @@ namespace IT_Help_Desk
         {
             return UserType;
         }
-
+        public virtual string GetUsersRealName()
+        {
+           return dbAccess.PullName(Username);
+        }
 
 
     }

@@ -8,25 +8,26 @@ namespace IT_Help_Desk.User_Files
     {
 
 
-        public static void Decide(string UserType)
+        public static void Decide(string UserType, string username)
         {
             if (UserType == "Admin")
             {
-                Admin admin = new Admin(UserType);
-                
+                Admin admin = new Admin(username);
+                AdminForm adminform = new AdminForm(admin);
+                adminform.Show();
                 //Console.WriteLine("User is an Admin");
             }
             else if (UserType == "Tech")
             {
-                Tech tech = new Tech(UserType);
-                AdminForm techform = new AdminForm();
+                Tech tech = new Tech(username);
+                AdminForm techform = new AdminForm(tech);
                 techform.Show();
                 ///Console.WriteLine("User is a Technician");
             }
             else if (UserType == "Employee")
             {
-                Employee employee = new Employee(UserType);
-                TicketForm EmployeeForm = new TicketForm();
+                Employee employee = new Employee(username);
+                TicketForm EmployeeForm = new TicketForm(employee);
                 EmployeeForm.Show();
                
             }

@@ -8,6 +8,7 @@ using System.Windows.Forms;
 
 namespace IT_Help_Desk
 {
+<<<<<<< HEAD
 	public partial class TicketForm : Form
 	{
 		public TicketForm()
@@ -16,6 +17,19 @@ namespace IT_Help_Desk
 		}
 		private void textBox3_TextChanged(object sender, EventArgs e)
 		{
+=======
+    public partial class TicketForm : Form
+    {
+        private Employee PassableEmployee;
+        public TicketForm(Employee ActiveEmployee)
+        {
+            
+            InitializeComponent();
+            PassableEmployee = ActiveEmployee;
+        }
+        private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+>>>>>>> 265cea1408c00ff6dd7ca6275273ea29e2263074
 
 		}
 
@@ -24,9 +38,15 @@ namespace IT_Help_Desk
 			MessageBox.Show("For further assistance, please contact:" + Environment.NewLine + "IT Helpdesk - 248-434-5508, helpdeskit@remn.org");
 		}
 
-		private void TicketForm_Load(object sender, EventArgs e)
-		{
-			comboTicketType.DataSource =
+
+		
+
+        private void TicketForm_Load(object sender, EventArgs e)
+        {
+            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+
+            comboTicketType.DataSource =
+
 		 Enum.GetValues(typeof(TicketType));
 
 			comboBox1.DataSource =

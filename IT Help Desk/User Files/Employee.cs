@@ -4,7 +4,7 @@ using System.Text;
 
 namespace IT_Help_Desk
 {
-    internal class Employee : User
+    public class Employee : User
     {
 
         public Employee(string UserType) : base(UserType)
