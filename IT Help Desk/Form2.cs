@@ -19,7 +19,17 @@ namespace IT_Help_Desk
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
-           MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+
+
+    
+
+            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+            DeleteTicketButton.Visible = PassableEmployee.isAdmin(); 
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
 
         }
     }

@@ -18,7 +18,7 @@ namespace IT_Help_Desk
 
         private void btnLoginOK_Click(object sender, EventArgs e)
         {
-            pass.PasswordHashAndStore("Employee", "password", "Employee", "MonkeyV2");
+            pass.PasswordHashAndStore("employee", "password", "Employee", "MonkeyV2");
             pass.PasswordHashAndStore("Tech", "password", "Tech", "Monkey");
             pass.PasswordHashAndStore("admin", "password", "Admin", "MonkeyV3");
             pass.PasswordHashAndStore("ShrubMan", "password", "Admin", "Ryan");

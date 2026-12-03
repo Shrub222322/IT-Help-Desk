@@ -39,6 +39,7 @@
             radioButton2 = new RadioButton();
             radioButton3 = new RadioButton();
             radioButton4 = new RadioButton();
+            DeleteTicketButton = new Button();
             SuspendLayout();
             // 
             // listBox1
@@ -58,6 +59,7 @@
             button1.TabIndex = 1;
             button1.Text = "Close >>>";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // listBox2
             // 
@@ -148,11 +150,22 @@
             radioButton4.Text = "Critical";
             radioButton4.UseVisualStyleBackColor = true;
             // 
+            // DeleteTicketButton
+            // 
+            DeleteTicketButton.Location = new Point(332, 220);
+            DeleteTicketButton.Name = "DeleteTicketButton";
+            DeleteTicketButton.Size = new Size(140, 33);
+            DeleteTicketButton.TabIndex = 11;
+            DeleteTicketButton.Text = "Delete Selected Ticket";
+            DeleteTicketButton.UseVisualStyleBackColor = true;
+            DeleteTicketButton.Visible = false;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(DeleteTicketButton);
             Controls.Add(radioButton4);
             Controls.Add(radioButton3);
             Controls.Add(radioButton2);
@@ -184,5 +197,6 @@
         private RadioButton radioButton2;
         private RadioButton radioButton3;
         private RadioButton radioButton4;
+        private Button DeleteTicketButton;
     }
 }
