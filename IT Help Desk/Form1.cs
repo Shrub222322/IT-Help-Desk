@@ -26,7 +26,11 @@ namespace IT_Help_Desk
 
         private void TicketForm_Load(object sender, EventArgs e)
         {
-           
-        }
+			comboTicketType.DataSource =
+		 Enum.GetValues(typeof(TicketType));
+
+			comboBox1.DataSource =
+				Enum.GetValues(typeof(TicketPriority));
+		}
     }
 }
