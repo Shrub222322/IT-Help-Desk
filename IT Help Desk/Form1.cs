@@ -8,16 +8,6 @@ using System.Windows.Forms;
 
 namespace IT_Help_Desk
 {
-<<<<<<< HEAD
-	public partial class TicketForm : Form
-	{
-		public TicketForm()
-		{
-			InitializeComponent();
-		}
-		private void textBox3_TextChanged(object sender, EventArgs e)
-		{
-=======
     public partial class TicketForm : Form
     {
         private Employee PassableEmployee;
@@ -29,7 +19,6 @@ namespace IT_Help_Desk
         }
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
->>>>>>> 265cea1408c00ff6dd7ca6275273ea29e2263074
 
 		}
 
