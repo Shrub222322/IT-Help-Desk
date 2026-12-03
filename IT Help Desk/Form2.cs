@@ -10,6 +10,9 @@ namespace IT_Help_Desk
 {
     public partial class AdminForm : Form
     {
+
+        bool clickedlistbox1 = false;
+        bool clickedlistbox2 = false;
         private Employee PassableEmployee;
         public AdminForm(Employee ActiveEmp)
         {
@@ -21,15 +24,74 @@ namespace IT_Help_Desk
         {
 
 
-    
+
 
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
-            DeleteTicketButton.Visible = PassableEmployee.isAdmin(); 
+            DeleteTicketButton.Visible = PassableEmployee.isAdmin();
 
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            // listbox 2 is closed tickets
+
+            if (listBox1.SelectedIndex != -1)
+            {
+                // add these to the closed tickets listbox
+            }
+            else if (listBox2.SelectedIndex != -1)
+            {
+                MessageBox.Show("This ticket is already closed.");
+            }
+            else
+            {
+                MessageBox.Show("Please select a ticket to move.");
+            }
+        }
+
+        private void ListBoxSelectedTicketHandler(object sender, EventArgs e)
+        {
+            if (listBox1.SelectedIndex != -1 && !clickedlistbox2)
+            {
+                listBox2.SelectedIndex = -1;
+            }
+            else if (listBox2.SelectedIndex != -1 && !clickedlistbox1)
+            {
+                listBox1.SelectedIndex = -1;
+            }
+        }
+
+        private void DeleteTicketButton_Click(object sender, EventArgs e)
+        {
+
+            if (listBox1.SelectedIndex != -1)
+            {
+                // delete open ticket here
+               
+            }
+            else if (listBox2.SelectedIndex != -1)
+            {
+               // delete closed ticket here
+                
+            }
+            else
+            {
+                MessageBox.Show("Please select a ticket to delete.");
+            }
+
+        }
+
+        private void listBox2_MouseClick(object sender, MouseEventArgs e)
+        {
+            clickedlistbox2 = true;
+            clickedlistbox1 = false;
+        }
+
+        private void listBox1_MouseClick(object sender, MouseEventArgs e)
+        {
+            clickedlistbox1 = true;
+            clickedlistbox2 = false;
+        
 
         }
     }

@@ -46,10 +46,13 @@
             // 
             listBox1.FormattingEnabled = true;
             listBox1.HorizontalScrollbar = true;
+            listBox1.Items.AddRange(new object[] { "fdsfvds", "sdfgdfs", "gdfgdfg" });
             listBox1.Location = new Point(12, 84);
             listBox1.Name = "listBox1";
             listBox1.Size = new Size(291, 229);
             listBox1.TabIndex = 0;
+            listBox1.MouseClick += listBox1_MouseClick;
+            listBox1.SelectedIndexChanged += ListBoxSelectedTicketHandler;
             // 
             // button1
             // 
@@ -65,10 +68,13 @@
             // 
             listBox2.FormattingEnabled = true;
             listBox2.HorizontalScrollbar = true;
+            listBox2.Items.AddRange(new object[] { "dfgdfg", "dfgdfg", "dfgdfg" });
             listBox2.Location = new Point(497, 94);
             listBox2.Name = "listBox2";
             listBox2.Size = new Size(291, 229);
             listBox2.TabIndex = 2;
+            listBox2.MouseClick += listBox2_MouseClick;
+            listBox2.SelectedIndexChanged += ListBoxSelectedTicketHandler;
             // 
             // label1
             // 
@@ -159,6 +165,7 @@
             DeleteTicketButton.Text = "Delete Selected Ticket";
             DeleteTicketButton.UseVisualStyleBackColor = true;
             DeleteTicketButton.Visible = false;
+            DeleteTicketButton.Click += DeleteTicketButton_Click;
             // 
             // AdminForm
             // 
