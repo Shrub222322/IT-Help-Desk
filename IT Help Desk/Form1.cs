@@ -10,9 +10,12 @@ namespace IT_Help_Desk
 {
     public partial class TicketForm : Form
     {
-        public TicketForm()
+        private Employee PassableEmployee;
+        public TicketForm(Employee ActiveEmployee)
         {
+            
             InitializeComponent();
+            PassableEmployee = ActiveEmployee;
         }
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
@@ -26,7 +29,9 @@ namespace IT_Help_Desk
 
         private void TicketForm_Load(object sender, EventArgs e)
         {
-			comboTicketType.DataSource =
+            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+
+            comboTicketType.DataSource =
 		 Enum.GetValues(typeof(TicketType));
 
 			comboBox1.DataSource =
