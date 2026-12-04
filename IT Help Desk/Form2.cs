@@ -28,6 +28,7 @@ namespace IT_Help_Desk
 
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
             DeleteTicketButton.Visible = PassableEmployee.isAdmin();
+            button3.Visible = PassableEmployee.isAdmin();
 
         }
 
@@ -67,12 +68,12 @@ namespace IT_Help_Desk
             if (listBox1.SelectedIndex != -1)
             {
                 // delete open ticket here
-               
+
             }
             else if (listBox2.SelectedIndex != -1)
             {
-               // delete closed ticket here
-                
+                // delete closed ticket here
+
             }
             else
             {
@@ -91,7 +92,14 @@ namespace IT_Help_Desk
         {
             clickedlistbox1 = true;
             clickedlistbox2 = false;
-        
+
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            useradd Userform = new useradd();
+            Userform.Show();
 
         }
     }

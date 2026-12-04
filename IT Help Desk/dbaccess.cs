@@ -81,6 +81,37 @@ namespace IT_Help_Desk
             }
         }
 
+        public string PullUsername(string name)
+        {
+
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                   // command.CommandText = @"SELECT Name FROM Users WHERE Key = (SELECT Key FROM Login WHERE UserName = @username);";
+                    command.CommandText = @"SELECT UserName FROM Login WHERE Key = (SELECT Key FROM Users WHERE Name = @name);";
+                    command.Parameters.AddWithValue("@name", name);
+                    //FOR THE LOVE OF GOD SAVE THE NAMES AS ADMIN, TECH OR EMPLOYEE.
+                    var result = command.ExecuteScalar()?.ToString();
+                    if (result != null)
+                    {
+                        return result;
+                    }
+
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error pulling role from database: {ex.Message}");
+            }
+            return string.Empty;
+        }
+
+
         public string PullName(string username)
         {
 
@@ -170,6 +201,85 @@ namespace IT_Help_Desk
 			}
 		}
 
+        /*
+         * 
+         
+        public List<Product> ProductList()
+        {
+            var productInfo = new List<Product>();
+            using (var connection = new SqliteConnection(connnectionString))
+            {
+                connection.Open();
+                var sql = @"SELECT ProductId, Name, Price, Quantity FROM Products";
+                var command = new SqliteCommand(sql, connection);
+                using (var reader = command.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        var product = new Product
+                        {
+                            ProductId = reader.GetInt32(0),
+                            Name = reader.GetString(1),
+                            Price = Convert.ToDecimal(reader.GetDouble(2)),
+                            Quantity = reader.GetInt32(3)
+                        };
+                        productInfo.Add(product);
+                    }
+                }
+            }
+            return productInfo;
+        }
+
+         */
+
+        public List<Employee> AllUsers(List<Employee> Employee)
+        {
+            try
+            {
+                
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+
+                    var sql = @"SELECT UserName FROM Login";
+                    var command = new SqliteCommand(sql, connection);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var user = new Employee(reader.GetString(0))
+                            {
+                                //Key = reader.GetString(0),
+                                //Username = reader.GetString(0),
+                                
+                            };
+                            Employee.Add(user);
+                        }
+                    }
+
+
+
+                    return Employee;
+
+                }
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Shit has broken very bad");
+                return Employee;
+            }
+
+        }
+
+        public void RemoveUser(string username)
+        {
+
+
+        }
+
         public void AddUser(string username, string key, string salt, string UserType, string Name)
         {
 
@@ -252,8 +362,8 @@ namespace IT_Help_Desk
 
 				command.CommandText =
 				@"SELECT Salt
-          FROM Login
-          WHERE UserName = @username;";
+                FROM Login
+                WHERE UserName = @username;";
 
 				command.Parameters.AddWithValue("@username", username);
 

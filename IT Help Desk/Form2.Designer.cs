@@ -40,6 +40,7 @@
             radioButton3 = new RadioButton();
             radioButton4 = new RadioButton();
             DeleteTicketButton = new Button();
+            button3 = new Button();
             SuspendLayout();
             // 
             // listBox1
@@ -81,7 +82,7 @@
             label1.AutoSize = true;
             label1.Location = new Point(21, 50);
             label1.Name = "label1";
-            label1.Size = new Size(75, 15);
+            label1.Size = new Size(76, 15);
             label1.TabIndex = 3;
             label1.Text = "Open Tickets";
             // 
@@ -90,7 +91,7 @@
             label2.AutoSize = true;
             label2.Location = new Point(497, 61);
             label2.Name = "label2";
-            label2.Size = new Size(82, 15);
+            label2.Size = new Size(83, 15);
             label2.TabIndex = 4;
             label2.Text = "Closed Tickets";
             // 
@@ -167,11 +168,22 @@
             DeleteTicketButton.Visible = false;
             DeleteTicketButton.Click += DeleteTicketButton_Click;
             // 
+            // button3
+            // 
+            button3.Location = new Point(547, 383);
+            button3.Name = "button3";
+            button3.Size = new Size(173, 33);
+            button3.TabIndex = 12;
+            button3.Text = "User Panel";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(button3);
             Controls.Add(DeleteTicketButton);
             Controls.Add(radioButton4);
             Controls.Add(radioButton3);
@@ -205,5 +217,6 @@
         private RadioButton radioButton3;
         private RadioButton radioButton4;
         private Button DeleteTicketButton;
+        private Button button3;
     }
 }
