@@ -296,5 +296,31 @@ namespace IT_Help_Desk
 
 			return tickets;
 		}
+
+		public void UpdateTicketStatus(int ticketId, string newStatus)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText = @"
+            UPDATE Tickets
+            SET TicketStatus = $status,
+                TimeClosed = CASE
+                    WHEN $status = 'Closed' THEN $time
+                    ELSE NULL
+                END
+            WHERE TicketId = $id;
+        ";
+
+				command.Parameters.AddWithValue("$status", newStatus);
+				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$id", ticketId);
+
+				command.ExecuteNonQuery();
+			}
+		}
 	}
 }

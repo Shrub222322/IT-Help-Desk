@@ -46,21 +46,33 @@ namespace IT_Help_Desk
 
 		private void button1_Click(object sender, EventArgs e)
         {
-            // listbox 2 is closed tickets
+			if (listBox1.SelectedIndex != -1)
+			{
+				try
+				{
+					int ticketId = Convert.ToInt32(listBox1.SelectedValue);
 
-            if (listBox1.SelectedIndex != -1)
-            {
-                // add these to the closed tickets listbox
-            }
-            else if (listBox2.SelectedIndex != -1)
-            {
-                MessageBox.Show("This ticket is already closed.");
-            }
-            else
-            {
-                MessageBox.Show("Please select a ticket to move.");
-            }
-        }
+					DBAccess db = new DBAccess();
+					db.UpdateTicketStatus(ticketId, "Closed");
+
+					UpdateTicketLists();
+
+					MessageBox.Show("Ticket successfully closed.");
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("Error closing ticket: " + ex.Message);
+				}
+			}
+			else if (listBox2.SelectedIndex != -1)
+			{
+				MessageBox.Show("This ticket is already closed.");
+			}
+			else
+			{
+				MessageBox.Show("Please select a ticket to move.");
+			}
+		}
 
         private void ListBoxSelectedTicketHandler(object sender, EventArgs e)
         {
