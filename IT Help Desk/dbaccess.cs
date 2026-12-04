@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Data;
 
 namespace IT_Help_Desk
 {
@@ -368,6 +369,86 @@ namespace IT_Help_Desk
 				command.Parameters.AddWithValue("@username", username);
 
 				return command.ExecuteScalar()?.ToString();
+			}
+		}
+
+		public DataTable GetTicketsByStatus(string status)
+		{
+			DataTable tickets = new DataTable();
+
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText = @"
+            SELECT
+                TicketId,
+                OpenedTime,
+                Description,
+                TicketType,
+                TicketStatus,
+                TimeClosed,
+                TicketId || ' - ' || TicketType || ' - ' || Description AS DisplayText
+            FROM Tickets
+            WHERE TicketStatus = $status COLLATE NOCASE
+            ORDER BY OpenedTime DESC;
+        ";
+
+				command.Parameters.AddWithValue("$status", status);
+
+				using (var reader = command.ExecuteReader())
+				{
+					tickets.Load(reader);
+				}
+			}
+
+			return tickets;
+		}
+
+		public void UpdateTicketStatus(int ticketId, string newStatus)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText = @"
+            UPDATE Tickets
+            SET TicketStatus = $status,
+                TimeClosed = CASE
+                    WHEN $status = 'Closed' THEN $time
+                    ELSE NULL
+                END
+            WHERE TicketId = $id;
+        ";
+
+				command.Parameters.AddWithValue("$status", newStatus);
+				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$id", ticketId);
+
+				command.ExecuteNonQuery();
+			}
+		}
+
+		public void DeleteTicket(int ticketId)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText = @"
+            DELETE FROM Tickets
+            WHERE TicketId = $id;
+        ";
+
+				command.Parameters.AddWithValue("$id", ticketId);
+
+				command.ExecuteNonQuery();
 			}
 		}
 	}

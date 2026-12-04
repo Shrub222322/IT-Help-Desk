@@ -55,11 +55,38 @@ namespace IT_Help_Desk
 				return;
 			}
 
-			MessageBox.Show(
-				"Ticket information is ready.",
-				"Ticket",
-				MessageBoxButtons.OK,
-				MessageBoxIcon.Information);
+			try
+			{
+				DBAccess db = new DBAccess();
+
+				string description = textBox3.Text;
+
+				if (comboTicketType.SelectedItem == null)
+				{
+					MessageBox.Show("Please select a ticket type.");
+					return;
+				}
+
+				string ticketType = comboTicketType.SelectedItem.ToString() ?? "";
+
+				db.AddTicket(description, ticketType);
+
+				MessageBox.Show(
+					"Ticket submitted successfully!",
+					"Success",
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Information);
+
+				textBox3.Clear();
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show(
+					"Error submitting ticket: " + ex.Message,
+					"Database Error",
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Error);
+			}
 		}
 	}
 }
