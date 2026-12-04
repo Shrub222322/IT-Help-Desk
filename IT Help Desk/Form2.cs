@@ -23,7 +23,7 @@ namespace IT_Help_Desk
         private void AdminForm_Load(object sender, EventArgs e)
         {
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
-            DeleteTicketButton.Visible = PassableEmployee.isAdmin();
+            DeleteTicketButton.Visible = true;
 
 			UpdateTicketLists();
 		}
@@ -88,23 +88,48 @@ namespace IT_Help_Desk
 
         private void DeleteTicketButton_Click(object sender, EventArgs e)
         {
+			if (listBox1.SelectedIndex == -1 && listBox2.SelectedIndex == -1)
+			{
+				MessageBox.Show("Please select a ticket to delete.");
+				return;
+			}
 
-            if (listBox1.SelectedIndex != -1)
-            {
-                // delete open ticket here
-               
-            }
-            else if (listBox2.SelectedIndex != -1)
-            {
-               // delete closed ticket here
-                
-            }
-            else
-            {
-                MessageBox.Show("Please select a ticket to delete.");
-            }
+			DialogResult result = MessageBox.Show(
+				"Are you sure you want to delete this ticket?",
+				"Confirm Delete",
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning);
 
-        }
+			if (result != DialogResult.Yes)
+			{
+				return;
+			}
+
+			try
+			{
+				int ticketId;
+
+				if (listBox1.SelectedIndex != -1)
+				{
+					ticketId = Convert.ToInt32(listBox1.SelectedValue);
+				}
+				else
+				{
+					ticketId = Convert.ToInt32(listBox2.SelectedValue);
+				}
+
+				DBAccess db = new DBAccess();
+				db.DeleteTicket(ticketId);
+
+				UpdateTicketLists();
+
+				MessageBox.Show("Ticket successfully deleted.");
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error deleting ticket: " + ex.Message);
+			}
+		}
 
         private void listBox2_MouseClick(object sender, MouseEventArgs e)
         {

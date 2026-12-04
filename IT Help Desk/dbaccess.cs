@@ -322,5 +322,24 @@ namespace IT_Help_Desk
 				command.ExecuteNonQuery();
 			}
 		}
+
+		public void DeleteTicket(int ticketId)
+		{
+			using (var connection = new SqliteConnection(connnectionString))
+			{
+				connection.Open();
+
+				var command = connection.CreateCommand();
+
+				command.CommandText = @"
+            DELETE FROM Tickets
+            WHERE TicketId = $id;
+        ";
+
+				command.Parameters.AddWithValue("$id", ticketId);
+
+				command.ExecuteNonQuery();
+			}
+		}
 	}
 }
