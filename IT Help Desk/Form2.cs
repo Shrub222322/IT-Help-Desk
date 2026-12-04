@@ -22,16 +22,29 @@ namespace IT_Help_Desk
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
-
-
-
-
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
             DeleteTicketButton.Visible = PassableEmployee.isAdmin();
 
-        }
+			UpdateTicketLists();
+		}
 
-        private void button1_Click(object sender, EventArgs e)
+		private void UpdateTicketLists()
+		{
+			DBAccess db = new DBAccess();
+
+			listBox1.DataSource = null;
+			listBox2.DataSource = null;
+
+			listBox1.DataSource = db.GetTicketsByStatus("Open");
+			listBox1.DisplayMember = "DisplayText";
+			listBox1.ValueMember = "TicketId";
+
+			listBox2.DataSource = db.GetTicketsByStatus("Closed");
+			listBox2.DisplayMember = "DisplayText";
+			listBox2.ValueMember = "TicketId";
+		}
+
+		private void button1_Click(object sender, EventArgs e)
         {
             // listbox 2 is closed tickets
 
