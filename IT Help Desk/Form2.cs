@@ -22,33 +22,60 @@ namespace IT_Help_Desk
 
         private void AdminForm_Load(object sender, EventArgs e)
         {
+            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+            DeleteTicketButton.Visible = true;
 
+			UpdateTicketLists();
+		}
 
+		private void UpdateTicketLists()
+		{
+			DBAccess db = new DBAccess();
 
+			listBox1.DataSource = null;
+			listBox2.DataSource = null;
 
+			listBox1.DataSource = db.GetTicketsByStatus("Open");
+			listBox1.DisplayMember = "DisplayText";
+			listBox1.ValueMember = "TicketId";
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
             DeleteTicketButton.Visible = PassableEmployee.isAdmin();
             button3.Visible = PassableEmployee.isAdmin();
 
-        }
+			listBox2.DataSource = db.GetTicketsByStatus("Closed");
+			listBox2.DisplayMember = "DisplayText";
+			listBox2.ValueMember = "TicketId";
+		}
 
-        private void button1_Click(object sender, EventArgs e)
+		private void button1_Click(object sender, EventArgs e)
         {
-            // listbox 2 is closed tickets
+			if (listBox1.SelectedIndex != -1)
+			{
+				try
+				{
+					int ticketId = Convert.ToInt32(listBox1.SelectedValue);
 
-            if (listBox1.SelectedIndex != -1)
-            {
-                // add these to the closed tickets listbox
-            }
-            else if (listBox2.SelectedIndex != -1)
-            {
-                MessageBox.Show("This ticket is already closed.");
-            }
-            else
-            {
-                MessageBox.Show("Please select a ticket to move.");
-            }
-        }
+					DBAccess db = new DBAccess();
+					db.UpdateTicketStatus(ticketId, "Closed");
+
+					UpdateTicketLists();
+
+					MessageBox.Show("Ticket successfully closed.");
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("Error closing ticket: " + ex.Message);
+				}
+			}
+			else if (listBox2.SelectedIndex != -1)
+			{
+				MessageBox.Show("This ticket is already closed.");
+			}
+			else
+			{
+				MessageBox.Show("Please select a ticket to move.");
+			}
+		}
 
         private void ListBoxSelectedTicketHandler(object sender, EventArgs e)
         {
@@ -64,7 +91,35 @@ namespace IT_Help_Desk
 
         private void DeleteTicketButton_Click(object sender, EventArgs e)
         {
+			if (listBox1.SelectedIndex == -1 && listBox2.SelectedIndex == -1)
+			{
+				MessageBox.Show("Please select a ticket to delete.");
+				return;
+			}
 
+			DialogResult result = MessageBox.Show(
+				"Are you sure you want to delete this ticket?",
+				"Confirm Delete",
+				MessageBoxButtons.YesNo,
+				MessageBoxIcon.Warning);
+
+			if (result != DialogResult.Yes)
+			{
+				return;
+			}
+
+			try
+			{
+				int ticketId;
+
+				if (listBox1.SelectedIndex != -1)
+				{
+					ticketId = Convert.ToInt32(listBox1.SelectedValue);
+				}
+				else
+				{
+					ticketId = Convert.ToInt32(listBox2.SelectedValue);
+				}
             if (listBox1.SelectedIndex != -1)
             {
                 // delete open ticket here
@@ -80,7 +135,18 @@ namespace IT_Help_Desk
                 MessageBox.Show("Please select a ticket to delete.");
             }
 
-        }
+				DBAccess db = new DBAccess();
+				db.DeleteTicket(ticketId);
+
+				UpdateTicketLists();
+
+				MessageBox.Show("Ticket successfully deleted.");
+			}
+			catch (Exception ex)
+			{
+				MessageBox.Show("Error deleting ticket: " + ex.Message);
+			}
+		}
 
         private void listBox2_MouseClick(object sender, MouseEventArgs e)
         {
