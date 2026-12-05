@@ -1,8 +1,9 @@
 ﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Data;
+using System.Text;
+using System.Xml.Linq;
 
 namespace IT_Help_Desk
 {
@@ -36,6 +37,42 @@ namespace IT_Help_Desk
             {
                 MessageBox.Show($"Error resetting database: {ex.Message}");
             }
+        }
+
+        public void DeleteUser(string username)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT Key FROM Login WHERE UserName = @username;";
+                    command.Parameters.AddWithValue("@username", username);
+                    var key = command.ExecuteScalar()?.ToString();
+                    if (key == null)
+                        return;
+                    command.Parameters.Clear();
+
+                    command.CommandText = @"DELETE FROM Users WHERE Key = @key;";
+                    command.Parameters.AddWithValue("@key", key);
+                    command.ExecuteNonQuery();
+                    command.Parameters.Clear();
+
+                    command.CommandText = @"DELETE FROM Login WHERE UserName = @username;";
+                    command.Parameters.AddWithValue("@username", username);
+                    command.ExecuteNonQuery();
+
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Please try again!");
+            }
+
         }
 
         public void InitializeDatabase()

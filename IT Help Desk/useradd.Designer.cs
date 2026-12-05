@@ -47,6 +47,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(166, 23);
             textBox1.TabIndex = 0;
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // textBox2
             // 
@@ -118,6 +119,7 @@
             button1.TabIndex = 9;
             button1.Text = "Add User";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // listBox1
             // 
@@ -135,6 +137,7 @@
             button2.TabIndex = 11;
             button2.Text = "Remove Selected User";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // useradd
             // 
