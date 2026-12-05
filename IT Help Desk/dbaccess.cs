@@ -70,7 +70,7 @@ namespace IT_Help_Desk
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Please try again!");
+                MessageBox.Show($"Please try again! {ex.Message}");
             }
 
         }
@@ -275,7 +275,7 @@ namespace IT_Help_Desk
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Shit has broken very bad");
+                MessageBox.Show($"A error has occurred: {ex.Message}");
                 return Employee;
             }
 
