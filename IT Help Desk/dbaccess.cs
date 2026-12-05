@@ -202,37 +202,6 @@ namespace IT_Help_Desk
 			}
 		}
 
-        /*
-         * 
-         
-        public List<Product> ProductList()
-        {
-            var productInfo = new List<Product>();
-            using (var connection = new SqliteConnection(connnectionString))
-            {
-                connection.Open();
-                var sql = @"SELECT ProductId, Name, Price, Quantity FROM Products";
-                var command = new SqliteCommand(sql, connection);
-                using (var reader = command.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        var product = new Product
-                        {
-                            ProductId = reader.GetInt32(0),
-                            Name = reader.GetString(1),
-                            Price = Convert.ToDecimal(reader.GetDouble(2)),
-                            Quantity = reader.GetInt32(3)
-                        };
-                        productInfo.Add(product);
-                    }
-                }
-            }
-            return productInfo;
-        }
-
-         */
-
         public List<Employee> AllUsers(List<Employee> Employee)
         {
             try

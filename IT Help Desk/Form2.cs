@@ -38,9 +38,6 @@ namespace IT_Help_Desk
 			listBox1.DataSource = db.GetTicketsByStatus("Open");
 			listBox1.DisplayMember = "DisplayText";
 			listBox1.ValueMember = "TicketId";
-            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
-            DeleteTicketButton.Visible = PassableEmployee.isAdmin();
-            button3.Visible = PassableEmployee.isAdmin();
 
 			listBox2.DataSource = db.GetTicketsByStatus("Closed");
 			listBox2.DisplayMember = "DisplayText";
@@ -106,10 +103,7 @@ namespace IT_Help_Desk
 			if (result != DialogResult.Yes)
 			{
 				return;
-			}
-
-			try
-			{
+			}	
 				int ticketId;
 
 				if (listBox1.SelectedIndex != -1)
@@ -120,33 +114,16 @@ namespace IT_Help_Desk
 				{
 					ticketId = Convert.ToInt32(listBox2.SelectedValue);
 				}
-            if (listBox1.SelectedIndex != -1)
-            {
-                // delete open ticket here
-
-            }
-            else if (listBox2.SelectedIndex != -1)
-            {
-                // delete closed ticket here
-
-            }
-            else
-            {
-                MessageBox.Show("Please select a ticket to delete.");
-            }
-
+           
 				DBAccess db = new DBAccess();
 				db.DeleteTicket(ticketId);
 
 				UpdateTicketLists();
 
 				MessageBox.Show("Ticket successfully deleted.");
-			}
-			catch (Exception ex)
-			{
-				MessageBox.Show("Error deleting ticket: " + ex.Message);
-			}
 		}
+			
+		
 
         private void listBox2_MouseClick(object sender, MouseEventArgs e)
         {
