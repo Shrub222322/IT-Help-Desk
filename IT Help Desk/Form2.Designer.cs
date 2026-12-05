@@ -70,7 +70,7 @@
             listBox2.FormattingEnabled = true;
             listBox2.HorizontalScrollbar = true;
             listBox2.Items.AddRange(new object[] { "dfgdfg", "dfgdfg", "dfgdfg" });
-            listBox2.Location = new Point(497, 94);
+            listBox2.Location = new Point(497, 84);
             listBox2.Name = "listBox2";
             listBox2.Size = new Size(291, 229);
             listBox2.TabIndex = 2;
@@ -80,7 +80,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(21, 50);
+            label1.Location = new Point(12, 50);
             label1.Name = "label1";
             label1.Size = new Size(75, 15);
             label1.TabIndex = 3;
@@ -89,7 +89,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(497, 61);
+            label2.Location = new Point(497, 50);
             label2.Name = "label2";
             label2.Size = new Size(82, 15);
             label2.TabIndex = 4;
@@ -199,6 +199,7 @@
             Controls.Add(listBox1);
             Name = "AdminForm";
             Text = "Tech Form";
+            FormClosed += AdminForm_FormClosed;
             Load += AdminForm_Load;
             ResumeLayout(false);
             PerformLayout();

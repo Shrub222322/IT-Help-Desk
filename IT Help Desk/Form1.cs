@@ -13,22 +13,22 @@ namespace IT_Help_Desk
         private Employee PassableEmployee;
         public TicketForm(Employee ActiveEmployee)
         {
-            
+
             InitializeComponent();
             PassableEmployee = ActiveEmployee;
         }
         private void textBox3_TextChanged(object sender, EventArgs e)
         {
 
-		}
+        }
 
-		private void helpToolStripMenuItem_Click(object sender, EventArgs e)
-		{
-			MessageBox.Show("For further assistance, please contact:" + Environment.NewLine + "IT Helpdesk - 248-434-5508, helpdeskit@remn.org");
-		}
+        private void helpToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("For further assistance, please contact:" + Environment.NewLine + "IT Helpdesk - 248-434-5508, helpdeskit@remn.org");
+        }
 
 
-		
+
 
         private void TicketForm_Load(object sender, EventArgs e)
         {
@@ -36,57 +36,62 @@ namespace IT_Help_Desk
 
             comboTicketType.DataSource =
 
-		 Enum.GetValues(typeof(TicketType));
+         Enum.GetValues(typeof(TicketType));
 
-			comboBox1.DataSource =
-				Enum.GetValues(typeof(TicketPriority));
-		}
+            comboBox1.DataSource =
+                Enum.GetValues(typeof(TicketPriority));
+        }
 
-		private void button1_Click(object sender, EventArgs e)
-		{
-			if (string.IsNullOrWhiteSpace(textBox3.Text))
-			{
-				MessageBox.Show(
-					"Please enter a description of the problem.",
-					"Missing Description",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Warning);
+        private void button1_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(textBox3.Text))
+            {
+                MessageBox.Show(
+                    "Please enter a description of the problem.",
+                    "Missing Description",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
-				return;
-			}
+                return;
+            }
 
-			try
-			{
-				DBAccess db = new DBAccess();
+            try
+            {
+                DBAccess db = new DBAccess();
 
-				string description = textBox3.Text;
+                string description = textBox3.Text;
 
-				if (comboTicketType.SelectedItem == null)
-				{
-					MessageBox.Show("Please select a ticket type.");
-					return;
-				}
+                if (comboTicketType.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select a ticket type.");
+                    return;
+                }
 
-				string ticketType = comboTicketType.SelectedItem.ToString() ?? "";
+                string ticketType = comboTicketType.SelectedItem.ToString() ?? "";
 
-				db.AddTicket(description, ticketType);
+                db.AddTicket(description, ticketType);
 
-				MessageBox.Show(
-					"Ticket submitted successfully!",
-					"Success",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Information);
+                MessageBox.Show(
+                    "Ticket submitted successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
 
-				textBox3.Clear();
-			}
-			catch (Exception ex)
-			{
-				MessageBox.Show(
-					"Error submitting ticket: " + ex.Message,
-					"Database Error",
-					MessageBoxButtons.OK,
-					MessageBoxIcon.Error);
-			}
-		}
-	}
+                textBox3.Clear();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error submitting ticket: " + ex.Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void TicketForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+    }
 }
