@@ -156,7 +156,7 @@
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Name = "useradd";
-            Text = "useradd";
+            Text = "User Panel";
             Load += useradd_Load;
             ResumeLayout(false);
             PerformLayout();

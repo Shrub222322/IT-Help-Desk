@@ -100,7 +100,7 @@
             Controls.Add(label1);
             Controls.Add(btnLoginOK);
             Name = "LoginForm";
-            Text = "Form1";
+            Text = "Login";
             ResumeLayout(false);
             PerformLayout();
         }

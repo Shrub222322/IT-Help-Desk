@@ -198,7 +198,7 @@
             Controls.Add(button1);
             Controls.Add(listBox1);
             Name = "AdminForm";
-            Text = "OpenCloseForm";
+            Text = "Tech Form";
             Load += AdminForm_Load;
             ResumeLayout(false);
             PerformLayout();
