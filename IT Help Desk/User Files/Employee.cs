@@ -12,12 +12,12 @@ namespace IT_Help_Desk
 
 
         }
-        public override bool isTechnician()
+        public virtual bool isTechnician()
         {
             return false;
         }
 
-        public override bool isAdmin()
+        public virtual bool isAdmin()
         {
             return false;
         }

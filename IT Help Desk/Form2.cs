@@ -13,6 +13,7 @@ namespace IT_Help_Desk
 
         bool clickedlistbox1 = false;
         bool clickedlistbox2 = false;
+
         private Employee PassableEmployee;
         public AdminForm(Employee ActiveEmp)
         {
@@ -102,6 +103,14 @@ namespace IT_Help_Desk
 
             if (result != DialogResult.Yes)
             {
+                if (listBox1.SelectedIndex != -1)
+                {
+                    listBox1.SelectedIndex = -1;
+                }
+                else if (listBox2.SelectedIndex != -1)
+                {
+                    listBox2.SelectedIndex = -1;
+                }
                 return;
             }
             int ticketId;
@@ -149,6 +158,68 @@ namespace IT_Help_Desk
         private void AdminForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
+        }
+
+
+        private string radiobuttonsChecked()
+        {
+            if (radioButton1.Checked)
+            {
+                return radioButton1.Text;
+            }
+            else if (radioButton2.Checked)
+            {
+                return radioButton2.Text;
+            }
+            else if (radioButton3.Checked)
+            {
+               return radioButton3.Text;
+            }
+            else if (radioButton4.Checked)
+            {
+               return radioButton4.Text;
+            }
+            else
+                return string.Empty;
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (listBox1.SelectedIndex != -1)
+            {
+                int ticketId = Convert.ToInt32(listBox1.SelectedValue);
+                DBAccess db = new DBAccess();
+                if (radiobuttonsChecked() != string.Empty)
+                {
+                    db.UpdateTicketSeverity(ticketId, radiobuttonsChecked());
+                    UpdateTicketLists();
+                    MessageBox.Show("Ticket severity updated successfully.");
+                }
+
+                else
+                {
+                    MessageBox.Show("Please select a severity level.");
+                }
+            }
+            else if (listBox2.SelectedIndex != -1)
+            {
+                int ticketId = Convert.ToInt32(listBox2.SelectedValue);
+                DBAccess db = new DBAccess();
+                if (radiobuttonsChecked() != string.Empty)
+                {
+                    db.UpdateTicketSeverity(ticketId, radiobuttonsChecked());
+                    UpdateTicketLists();
+                    MessageBox.Show("Ticket severity updated successfully.");
+                }
+                else
+                {
+                    MessageBox.Show("Please select a severity level.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select a ticket to view details.");
+            }
         }
     }
 }

@@ -100,6 +100,7 @@ namespace IT_Help_Desk
                                            OpenedTime DATE NOT NULL,
                                            Description TEXT NOT NULL,
                                            TicketType TEXT NOT NULL,
+                                           TicketSeverity TEXT NOT NULL,
                                            TicketStatus TEXT NOT NULL,
                                            TimeClosed DATE);";
                     command.ExecuteNonQuery();
@@ -205,7 +206,7 @@ namespace IT_Help_Desk
             return string.Empty;
         }
 
-		public void AddTicket(string description,string ticketType)
+		public void AddTicket(string description,string ticketType, string severity)
 		{
 			using (var connection = new SqliteConnection(connnectionString))
 			{
@@ -214,28 +215,34 @@ namespace IT_Help_Desk
 				var command = connection.CreateCommand();
 
 				command.CommandText =
-				@"
+                @"
         INSERT INTO Tickets
         (
             OpenedTime,
             Description,
             TicketType,
+            TicketSeverity,
             TicketStatus
+
         )
         VALUES
         (
             $time,
             $description,
             $type,
+            $severity,
             'Open'
+            
+            
         )
         ";
 
 				command.Parameters.AddWithValue("$time", DateTime.Now);
 				command.Parameters.AddWithValue("$description", description);
 				command.Parameters.AddWithValue("$type", ticketType);
+                command.Parameters.AddWithValue("$severity", severity);
 
-				command.ExecuteNonQuery();
+                command.ExecuteNonQuery();
 			}
 		}
 
@@ -395,8 +402,9 @@ namespace IT_Help_Desk
                 Description,
                 TicketType,
                 TicketStatus,
+               TicketSeverity,
                 TimeClosed,
-                TicketId || ' - ' || TicketType || ' - ' || Description AS DisplayText
+                TicketId || ' - ' || TicketType || ' - ' || TicketSeverity || ' - ' || Description AS DisplayText
             FROM Tickets
             WHERE TicketStatus = $status COLLATE NOCASE
             ORDER BY OpenedTime DESC;
@@ -438,6 +446,30 @@ namespace IT_Help_Desk
 				command.ExecuteNonQuery();
 			}
 		}
+
+        public void UpdateTicketSeverity(int ticketID, string NewPriority)
+        {
+            using (var connection = new SqliteConnection(connnectionString))
+            {
+                connection.Open();
+
+                var command = connection.CreateCommand();
+
+                command.CommandText = @"
+            UPDATE Tickets
+            SET TicketSeverity = $severity
+            WHERE TicketId = $id;
+        ";
+
+                command.Parameters.AddWithValue("$severity", NewPriority);
+                command.Parameters.AddWithValue("$id", ticketID);
+
+                command.ExecuteNonQuery();
+            }
+
+
+        }
+
 
 		public void DeleteTicket(int ticketId)
 		{

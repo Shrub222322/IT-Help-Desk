@@ -10,24 +10,14 @@ namespace IT_Help_Desk
         public User(string UserName)
         {
             this.Username = UserName;
-            string usertypePulled = dbAccess.PullRole(UserName);
-            this.UserType = usertypePulled;
+            //string usertypePulled = dbAccess.PullRole(UserName);
+            this.UserType = dbAccess.PullRole(UserName);
 
             //setup this here using database
         }
 
         public string UserType { get; set; }
         public string Username { get; set; }
-
-        public virtual bool isTechnician()
-        {
-            return false;
-        }
-
-        public virtual bool isAdmin()
-        {
-            return false;
-        }
 
         public virtual string GetUserType()
         {

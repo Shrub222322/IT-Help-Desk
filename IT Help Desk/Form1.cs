@@ -68,8 +68,14 @@ namespace IT_Help_Desk
                 }
 
                 string ticketType = comboTicketType.SelectedItem.ToString() ?? "";
+                if (comboBox1.SelectedItem == null)
+                {
+                    MessageBox.Show("Please select a ticket severity.");
+                    return;
+                }
+                string ticketSeverity = comboBox1.SelectedItem.ToString() ?? "";
 
-                db.AddTicket(description, ticketType);
+                db.AddTicket(description, ticketType, ticketSeverity);
 
                 MessageBox.Show(
                     "Ticket submitted successfully!",

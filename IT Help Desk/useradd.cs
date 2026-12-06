@@ -73,6 +73,7 @@ namespace IT_Help_Desk
                     DBAccess.DeleteUser(selectedUser);
                     RefreshPOSListbox();
                 }
+                
             }
             else
             {
