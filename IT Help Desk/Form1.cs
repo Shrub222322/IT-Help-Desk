@@ -99,5 +99,12 @@ namespace IT_Help_Desk
         {
             Application.Exit();
         }
+
+        private void BTN_signout_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            LoginForm loginForm = new LoginForm();
+            loginForm.Show();
+        }
     }
 }

@@ -255,10 +255,17 @@ namespace IT_Help_Desk
                     timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalMinutes.ToString("F0") + " minutes";
                 }
                 else
-                    timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalHours.ToString("F0") +" hours";
+                    timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalHours.ToString("F0") + " hours";
                 string message = "Ticket Details:\n\n" + details + "\n\n" + "Time Taken: " + timetaken;
                 MessageBox.Show(message, "Ticket Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+        }
+
+        private void BTN_signout_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            LoginForm loginForm = new LoginForm();
+            loginForm.Show();
         }
     }
 }

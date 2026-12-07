@@ -42,6 +42,7 @@
             DeleteTicketButton = new Button();
             button3 = new Button();
             label4 = new Label();
+            BTN_signout = new Button();
             SuspendLayout();
             // 
             // listBox1
@@ -198,12 +199,23 @@
             label4.TabIndex = 13;
             label4.Text = "All changes to ticket status are subject to approval from Management.";
             // 
+            // BTN_signout
+            // 
+            BTN_signout.Location = new Point(565, 403);
+            BTN_signout.Name = "BTN_signout";
+            BTN_signout.Size = new Size(151, 24);
+            BTN_signout.TabIndex = 14;
+            BTN_signout.Text = "Sign Out";
+            BTN_signout.UseVisualStyleBackColor = true;
+            BTN_signout.Click += BTN_signout_Click;
+            // 
             // AdminForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Menu;
             ClientSize = new Size(800, 450);
+            Controls.Add(BTN_signout);
             Controls.Add(label4);
             Controls.Add(button3);
             Controls.Add(DeleteTicketButton);
@@ -422,5 +434,6 @@
         private Button DeleteTicketButton;
         private Button button3;
         private Label label4;
+        private Button BTN_signout;
     }
 }

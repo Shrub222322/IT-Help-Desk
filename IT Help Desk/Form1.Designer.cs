@@ -42,6 +42,7 @@
             helpToolStripMenuItem = new ToolStripMenuItem();
             labelTicketType = new Label();
             comboTicketType = new ComboBox();
+            BTN_signout = new Button();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -186,6 +187,16 @@
             comboTicketType.Size = new Size(133, 23);
             comboTicketType.TabIndex = 12;
             // 
+            // BTN_signout
+            // 
+            BTN_signout.Location = new Point(720, 365);
+            BTN_signout.Name = "BTN_signout";
+            BTN_signout.Size = new Size(114, 57);
+            BTN_signout.TabIndex = 13;
+            BTN_signout.Text = "Sign Out";
+            BTN_signout.UseVisualStyleBackColor = true;
+            BTN_signout.Click += BTN_signout_Click;
+            // 
             // TicketForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -193,6 +204,7 @@
             BackgroundImage = Properties.Resources.istockphoto_2148659111_612x612;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(872, 450);
+            Controls.Add(BTN_signout);
             Controls.Add(comboTicketType);
             Controls.Add(labelTicketType);
             Controls.Add(comboBox1);
@@ -233,5 +245,6 @@
         private ToolStripMenuItem helpToolStripMenuItem;
 		private Label labelTicketType;
 		private ComboBox comboTicketType;
-	}
+        private Button BTN_signout;
+    }
 }
