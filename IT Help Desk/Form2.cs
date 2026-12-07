@@ -249,7 +249,7 @@ namespace IT_Help_Desk
                 int ticketId = Convert.ToInt32(listBox2.SelectedValue);
                 DBAccess db = new DBAccess();
                 string details = db.GetTicketDetails(ticketId);
-                string timetaken = null;
+                string? timetaken = null;
                 if (db.TotalTicketElaspedTime(ticketId)?.TotalHours < 1)
                 {
                     timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalMinutes.ToString("F0") + " minutes";
