@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.Sqlite;
+﻿using IT_Help_Desk.User_Files;
+using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -9,12 +10,17 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 
 namespace IT_Help_Desk
 {
-    internal class DBAccess
+    internal class DBAccess : Ilogger
     {
         private const string connnectionString = "Data Source=POS.db;Foreign Keys=True";
         public DBAccess()
         {
             InitializeDatabase();
+        }
+
+        public void showMessage(Employee employee)
+        {
+            MessageBox.Show("Welcome " + employee.GetUserType() + " " + employee.GetUsersRealName());
         }
         public void ResetDB()
         {

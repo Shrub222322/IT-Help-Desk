@@ -32,8 +32,9 @@ namespace IT_Help_Desk
 
         private void TicketForm_Load(object sender, EventArgs e)
         {
-            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
-
+            //MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+            DBAccess db = new DBAccess();
+            db.showMessage(PassableEmployee);
             comboTicketType.DataSource =
 
          Enum.GetValues(typeof(TicketType));

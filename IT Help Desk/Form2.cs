@@ -21,9 +21,12 @@ namespace IT_Help_Desk
             PassableEmployee = ActiveEmp;
         }
 
+        
+
         private void AdminForm_Load(object sender, EventArgs e)
         {
-            MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
+            DBAccess db = new DBAccess();
+            db.showMessage(PassableEmployee);
             //DeleteTicketButton.Visible = true;
             DeleteTicketButton.Visible = true;
             button3.Visible = PassableEmployee.isAdmin();
