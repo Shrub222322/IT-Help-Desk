@@ -18,8 +18,8 @@ namespace IT_Help_Desk
 
         private void btnLoginOK_Click(object sender, EventArgs e)
         {
-            pass.PasswordHashAndStore("employee", "password", "Employee", "MonkeyV2");
-            pass.PasswordHashAndStore("Tech", "password", "Tech", "Monkey");
+            pass.PasswordHashAndStore("employee", "password", "Employee", "BestEmployee");
+            pass.PasswordHashAndStore("Tech", "password", "Tech", "BestTech");
             pass.PasswordHashAndStore("admin", "password", "Admin", "MonkeyV3");
             pass.PasswordHashAndStore("ShrubMan", "password", "Admin", "Ryan");
             //DBAccess.ResetDB();

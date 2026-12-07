@@ -24,8 +24,9 @@ namespace IT_Help_Desk
         private void AdminForm_Load(object sender, EventArgs e)
         {
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
-            DeleteTicketButton.Visible = true;
-
+            //DeleteTicketButton.Visible = true;
+            DeleteTicketButton.Visible = PassableEmployee.isAdmin();
+            button3.Visible = PassableEmployee.isAdmin();
             UpdateTicketLists();
         }
 
@@ -173,11 +174,11 @@ namespace IT_Help_Desk
             }
             else if (radioButton3.Checked)
             {
-               return radioButton3.Text;
+                return radioButton3.Text;
             }
             else if (radioButton4.Checked)
             {
-               return radioButton4.Text;
+                return radioButton4.Text;
             }
             else
                 return string.Empty;
@@ -219,6 +220,37 @@ namespace IT_Help_Desk
             else
             {
                 MessageBox.Show("Please select a ticket to view details.");
+            }
+        }
+
+        private void listBox1_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (listBox1.SelectedIndex != -1)
+            {
+                int ticketId = Convert.ToInt32(listBox1.SelectedValue);
+                DBAccess db = new DBAccess();
+                string details = db.GetTicketDetails(ticketId);
+                MessageBox.Show(details, "Ticket Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void listBox2_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+
+            if (listBox2.SelectedIndex != -1)
+            {
+                int ticketId = Convert.ToInt32(listBox2.SelectedValue);
+                DBAccess db = new DBAccess();
+                string details = db.GetTicketDetails(ticketId);
+                string timetaken = null;
+                if (db.TotalTicketElaspedTime(ticketId)?.TotalHours < 1)
+                {
+                    timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalMinutes.ToString("F0") + " minutes";
+                }
+                else
+                    timetaken = db.TotalTicketElaspedTime(ticketId)?.TotalHours.ToString("F0") +" hours";
+                string message = "Ticket Details:\n\n" + details + "\n\n" + "Time Taken: " + timetaken;
+                MessageBox.Show(message, "Ticket Details", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
     }

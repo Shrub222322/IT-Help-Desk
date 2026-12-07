@@ -54,6 +54,7 @@
             listBox1.TabIndex = 0;
             listBox1.MouseClick += listBox1_MouseClick;
             listBox1.SelectedIndexChanged += ListBoxSelectedTicketHandler;
+            listBox1.MouseDoubleClick += listBox1_MouseDoubleClick;
             // 
             // button1
             // 
@@ -76,6 +77,7 @@
             listBox2.TabIndex = 2;
             listBox2.MouseClick += listBox2_MouseClick;
             listBox2.SelectedIndexChanged += ListBoxSelectedTicketHandler;
+            listBox2.MouseDoubleClick += listBox2_MouseDoubleClick;
             // 
             // label1
             // 

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using System.Xml.Linq;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 
 namespace IT_Help_Desk
 {
@@ -38,7 +40,103 @@ namespace IT_Help_Desk
                 MessageBox.Show($"Error resetting database: {ex.Message}");
             }
         }
+        public TimeSpan? TotalTicketElaspedTime(int ticketId)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+                    var command = connection.CreateCommand();
+                    command.CommandText = @"SELECT OpenedTime, TimeClosed FROM Tickets WHERE TicketId = @ticketId;";
+                    command.Parameters.AddWithValue("@ticketId", ticketId);
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {                          
+                            if (reader.IsDBNull(1))
+                            {
+                                return null;
+                            }
+                            DateTime openedTime = DateTime.Parse(reader.GetString(0));
+                            DateTime timeClosed = DateTime.Parse(reader.GetString(1));     
+                            return timeClosed - openedTime;
+                        }
 
+                    }
+                }
+                return null; // Return null if the ticketId is not found
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inserting session time into database: {ex.Message}");
+                return null;
+            }
+        }
+
+        public string GetTicketDetails(int ticketid)
+        {
+            try
+            {
+                using (var connection = new SqliteConnection(connnectionString))
+                {
+                    connection.Open();
+
+                    var command = connection.CreateCommand();
+
+                    command.CommandText = @"
+            SELECT
+                TicketId,
+                OpenedTime,
+                Description,
+                TicketType,
+                TicketStatus,
+               TicketSeverity,
+                TimeClosed
+                FROM Tickets
+                WHERE TicketId = $id;";
+
+                    command.Parameters.AddWithValue("$id", ticketid);
+                    string details = string.Empty;
+                    using var reader = command.ExecuteReader();
+                    if (reader.Read())
+                    {
+                        string timeclosed = reader["TimeClosed"].ToString()!;
+
+                        if (reader["TimeClosed"] == DBNull.Value)
+                        {
+                            timeclosed = "Not Closed";
+                        }
+
+
+                        details = $"Ticket ID: {reader["TicketId"]}\n" +
+                                  $"Opened Time: {reader["OpenedTime"]}\n" +
+                                  $"Description: {reader["Description"]}\n" +
+                                  $"Ticket Type: {reader["TicketType"]}\n" +
+                                  $"Ticket Severity: {reader["TicketSeverity"]}\n" +
+                                  $"Ticket Status: {reader["TicketStatus"]}\n" +
+                                  $"Time Closed: {timeclosed}";
+                    }
+                    else
+                    {
+                        MessageBox.Show("No ticket found with the provided ID.");
+                        
+                    }
+                    return details;
+
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error pulling ticket details from database: {ex.Message}");
+                return string.Empty;
+            }
+
+
+        }
         public void DeleteUser(string username)
         {
             try
@@ -237,7 +335,7 @@ namespace IT_Help_Desk
         )
         ";
 
-				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$time", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 				command.Parameters.AddWithValue("$description", description);
 				command.Parameters.AddWithValue("$type", ticketType);
                 command.Parameters.AddWithValue("$severity", severity);
@@ -404,7 +502,7 @@ namespace IT_Help_Desk
                 TicketStatus,
                TicketSeverity,
                 TimeClosed,
-                TicketId || ' - ' || TicketType || ' - ' || TicketSeverity || ' - ' || Description AS DisplayText
+                TicketId || ' - ' || TicketType || ' - ' || TicketSeverity || ' - ' || OpenedTime || ' - ' || Description AS DisplayText
             FROM Tickets
             WHERE TicketStatus = $status COLLATE NOCASE
             ORDER BY OpenedTime DESC;
@@ -440,7 +538,7 @@ namespace IT_Help_Desk
         ";
 
 				command.Parameters.AddWithValue("$status", newStatus);
-				command.Parameters.AddWithValue("$time", DateTime.Now);
+				command.Parameters.AddWithValue("$time", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
 				command.Parameters.AddWithValue("$id", ticketId);
 
 				command.ExecuteNonQuery();
