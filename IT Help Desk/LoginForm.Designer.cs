@@ -38,9 +38,10 @@
             // 
             // btnLoginOK
             // 
-            btnLoginOK.Location = new Point(512, 152);
+            btnLoginOK.Location = new Point(731, 253);
+            btnLoginOK.Margin = new Padding(4, 5, 4, 5);
             btnLoginOK.Name = "btnLoginOK";
-            btnLoginOK.Size = new Size(113, 28);
+            btnLoginOK.Size = new Size(161, 47);
             btnLoginOK.TabIndex = 0;
             btnLoginOK.Text = "OK";
             btnLoginOK.UseVisualStyleBackColor = true;
@@ -49,56 +50,73 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(313, 73);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Microsoft JhengHei UI Light", 14F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.ForeColor = SystemColors.ButtonHighlight;
+            label1.Location = new Point(447, 122);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(129, 15);
+            label1.Size = new Size(304, 36);
             label1.TabIndex = 1;
             label1.Text = "Welcome to RENM Inc.";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(210, 137);
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label2.ForeColor = SystemColors.Control;
+            label2.Location = new Point(260, 220);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(63, 15);
+            label2.Size = new Size(126, 32);
             label2.TabIndex = 2;
             label2.Text = "Username:";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(210, 180);
+            label3.BackColor = Color.Transparent;
+            label3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.ForeColor = SystemColors.Control;
+            label3.Location = new Point(260, 295);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(60, 15);
+            label3.Size = new Size(116, 32);
             label3.TabIndex = 3;
             label3.Text = "Password:";
             label3.Click += label3_Click;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(276, 134);
+            textBox1.Location = new Point(394, 223);
+            textBox1.Margin = new Padding(4, 5, 4, 5);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(201, 23);
+            textBox1.Size = new Size(285, 31);
             textBox1.TabIndex = 4;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(276, 177);
+            textBox2.Location = new Point(394, 295);
+            textBox2.Margin = new Padding(4, 5, 4, 5);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(201, 23);
+            textBox2.Size = new Size(285, 31);
             textBox2.TabIndex = 5;
             // 
             // LoginForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(786, 272);
+            BackgroundImage = Properties.Resources.istockphoto_2148659111_612x612;
+            BackgroundImageLayout = ImageLayout.Stretch;
+            ClientSize = new Size(1123, 453);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(btnLoginOK);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "LoginForm";
             Text = "Login";
             ResumeLayout(false);

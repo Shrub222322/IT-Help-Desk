@@ -43,79 +43,88 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(148, 69);
+            textBox1.Location = new Point(211, 115);
+            textBox1.Margin = new Padding(4, 5, 4, 5);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(166, 23);
+            textBox1.Size = new Size(235, 31);
             textBox1.TabIndex = 0;
             textBox1.TextChanged += textBox1_TextChanged;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(148, 113);
+            textBox2.Location = new Point(211, 188);
+            textBox2.Margin = new Padding(4, 5, 4, 5);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(166, 23);
+            textBox2.Size = new Size(235, 31);
             textBox2.TabIndex = 1;
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(148, 212);
+            textBox4.Location = new Point(211, 353);
+            textBox4.Margin = new Padding(4, 5, 4, 5);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(166, 23);
+            textBox4.Size = new Size(235, 31);
             textBox4.TabIndex = 3;
             textBox4.TextChanged += textBox4_TextChanged;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(25, 72);
+            label1.Location = new Point(36, 120);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(60, 15);
+            label1.Size = new Size(91, 25);
             label1.TabIndex = 4;
             label1.Text = "Username";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(25, 116);
+            label2.Location = new Point(40, 191);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(57, 15);
+            label2.Size = new Size(87, 25);
             label2.TabIndex = 5;
             label2.Text = "Password";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(25, 164);
+            label3.Location = new Point(36, 273);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(30, 15);
+            label3.Size = new Size(137, 25);
             label3.TabIndex = 6;
-            label3.Text = "Role";
+            label3.Text = "Select their role:";
             label3.TextAlign = ContentAlignment.TopCenter;
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(25, 215);
+            label4.Location = new Point(36, 358);
+            label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
-            label4.Size = new Size(39, 15);
+            label4.Size = new Size(154, 25);
             label4.TabIndex = 7;
-            label4.Text = "Name";
+            label4.Text = "Employee's Name";
             // 
             // comboBox1
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "Employee", "Tech", "Admin" });
-            comboBox1.Location = new Point(148, 161);
+            comboBox1.Location = new Point(211, 268);
+            comboBox1.Margin = new Padding(4, 5, 4, 5);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(166, 23);
+            comboBox1.Size = new Size(235, 33);
             comboBox1.TabIndex = 8;
             // 
             // button1
             // 
-            button1.Location = new Point(61, 268);
+            button1.Location = new Point(87, 447);
+            button1.Margin = new Padding(4, 5, 4, 5);
             button1.Name = "button1";
-            button1.Size = new Size(167, 39);
+            button1.Size = new Size(239, 65);
             button1.TabIndex = 9;
             button1.Text = "Add User";
             button1.UseVisualStyleBackColor = true;
@@ -124,16 +133,18 @@
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(448, 36);
+            listBox1.Location = new Point(640, 60);
+            listBox1.Margin = new Padding(4, 5, 4, 5);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(295, 199);
+            listBox1.Size = new Size(420, 329);
             listBox1.TabIndex = 10;
             // 
             // button2
             // 
-            button2.Location = new Point(516, 268);
+            button2.Location = new Point(737, 447);
+            button2.Margin = new Padding(4, 5, 4, 5);
             button2.Name = "button2";
-            button2.Size = new Size(167, 39);
+            button2.Size = new Size(239, 65);
             button2.TabIndex = 11;
             button2.Text = "Remove Selected User";
             button2.UseVisualStyleBackColor = true;
@@ -141,9 +152,9 @@
             // 
             // useradd
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1143, 750);
             Controls.Add(button2);
             Controls.Add(listBox1);
             Controls.Add(button1);
@@ -155,6 +166,7 @@
             Controls.Add(textBox4);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
+            Margin = new Padding(4, 5, 4, 5);
             Name = "useradd";
             Text = "User Panel";
             Load += useradd_Load;
