@@ -25,7 +25,7 @@ namespace IT_Help_Desk
         {
             MessageBox.Show("Welcome " + PassableEmployee.GetUserType() + " " + PassableEmployee.GetUsersRealName());
             //DeleteTicketButton.Visible = true;
-            DeleteTicketButton.Visible = PassableEmployee.isAdmin();
+            DeleteTicketButton.Visible = true;
             button3.Visible = PassableEmployee.isAdmin();
             UpdateTicketLists();
         }
@@ -93,6 +93,13 @@ namespace IT_Help_Desk
             if (listBox1.SelectedIndex == -1 && listBox2.SelectedIndex == -1)
             {
                 MessageBox.Show("Please select a ticket to delete.");
+                return;
+            }
+
+
+            if (listBox1.SelectedIndex != -1)
+            { // open ticket selected
+                MessageBox.Show("You cannot delete an open ticket. Please select a closed ticket to delete.");
                 return;
             }
 
