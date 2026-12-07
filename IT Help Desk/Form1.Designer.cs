@@ -48,58 +48,74 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(43, 106);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Segoe UI", 10F);
+            label1.ForeColor = Color.AliceBlue;
+            label1.Location = new Point(61, 177);
+            label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(42, 15);
+            label1.Size = new Size(68, 28);
             label1.TabIndex = 0;
             label1.Text = "Name:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(32, 186);
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI", 10F);
+            label2.ForeColor = Color.AliceBlue;
+            label2.Location = new Point(46, 310);
+            label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(73, 15);
+            label2.Size = new Size(121, 28);
             label2.TabIndex = 1;
             label2.Text = "Department:";
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(122, 106);
+            textBox1.Location = new Point(126, 180);
+            textBox1.Margin = new Padding(4, 5, 4, 5);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(209, 23);
+            textBox1.Size = new Size(297, 31);
             textBox1.TabIndex = 2;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(122, 183);
+            textBox2.Location = new Point(174, 305);
+            textBox2.Margin = new Padding(4, 5, 4, 5);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(209, 23);
+            textBox2.Size = new Size(297, 31);
             textBox2.TabIndex = 3;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(32, 240);
+            label3.BackColor = Color.Transparent;
+            label3.Font = new Font("Segoe UI", 10F);
+            label3.ForeColor = Color.AliceBlue;
+            label3.Location = new Point(46, 400);
+            label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(130, 15);
+            label3.Size = new Size(216, 28);
             label3.TabIndex = 4;
             label3.Text = "Describe your problem:";
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(32, 268);
+            textBox3.Location = new Point(46, 447);
+            textBox3.Margin = new Padding(4, 5, 4, 5);
             textBox3.Multiline = true;
             textBox3.Name = "textBox3";
             textBox3.ScrollBars = ScrollBars.Vertical;
-            textBox3.Size = new Size(374, 170);
+            textBox3.Size = new Size(533, 281);
             textBox3.TabIndex = 5;
             // 
             // button1
             // 
-            button1.Location = new Point(446, 344);
+            button1.Location = new Point(637, 573);
+            button1.Margin = new Padding(4, 5, 4, 5);
             button1.Name = "button1";
-            button1.Size = new Size(75, 23);
+            button1.Size = new Size(107, 38);
             button1.TabIndex = 6;
             button1.Text = "Submit";
             button1.UseVisualStyleBackColor = true;
@@ -108,18 +124,27 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(262, 31);
+            label4.BackColor = SystemColors.ActiveCaption;
+            label4.BorderStyle = BorderStyle.Fixed3D;
+            label4.FlatStyle = FlatStyle.Flat;
+            label4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.Location = new Point(467, 78);
+            label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
-            label4.Size = new Size(183, 15);
+            label4.Size = new Size(373, 34);
             label4.TabIndex = 7;
             label4.Text = "Please fill out the prompts below.";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(487, 106);
+            label5.BackColor = Color.Transparent;
+            label5.Font = new Font("Segoe UI", 10F);
+            label5.ForeColor = Color.AliceBlue;
+            label5.Location = new Point(696, 177);
+            label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
-            label5.Size = new Size(94, 15);
+            label5.Size = new Size(156, 28);
             label5.TabIndex = 8;
             label5.Text = "Severity of issue:";
             // 
@@ -127,9 +152,10 @@
             // 
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "Low", "Moderate", "High", "Critical" });
-            comboBox1.Location = new Point(487, 124);
+            comboBox1.Location = new Point(696, 207);
+            comboBox1.Margin = new Padding(4, 5, 4, 5);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(140, 23);
+            comboBox1.Size = new Size(198, 33);
             comboBox1.TabIndex = 9;
             // 
             // menuStrip1
@@ -138,40 +164,47 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { helpToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(872, 24);
+            menuStrip1.Padding = new Padding(9, 3, 0, 3);
+            menuStrip1.Size = new Size(1246, 35);
             menuStrip1.TabIndex = 10;
             menuStrip1.Text = "menuStrip1";
             // 
             // helpToolStripMenuItem
             // 
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            helpToolStripMenuItem.Size = new Size(44, 20);
+            helpToolStripMenuItem.Size = new Size(65, 29);
             helpToolStripMenuItem.Text = "Help";
             helpToolStripMenuItem.Click += helpToolStripMenuItem_Click;
             // 
             // labelTicketType
             // 
             labelTicketType.AutoSize = true;
-            labelTicketType.Location = new Point(701, 108);
+            labelTicketType.BackColor = Color.Transparent;
+            labelTicketType.Font = new Font("Segoe UI", 10F);
+            labelTicketType.ForeColor = Color.AliceBlue;
+            labelTicketType.Location = new Point(1001, 180);
+            labelTicketType.Margin = new Padding(4, 0, 4, 0);
             labelTicketType.Name = "labelTicketType";
-            labelTicketType.Size = new Size(71, 15);
+            labelTicketType.Size = new Size(118, 28);
             labelTicketType.TabIndex = 11;
             labelTicketType.Text = "Ticket Type: ";
             // 
             // comboTicketType
             // 
             comboTicketType.FormattingEnabled = true;
-            comboTicketType.Location = new Point(701, 124);
-            comboTicketType.Margin = new Padding(3, 2, 3, 2);
+            comboTicketType.Location = new Point(1001, 207);
+            comboTicketType.Margin = new Padding(4, 3, 4, 3);
             comboTicketType.Name = "comboTicketType";
-            comboTicketType.Size = new Size(133, 23);
+            comboTicketType.Size = new Size(188, 33);
             comboTicketType.TabIndex = 12;
             // 
             // TicketForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(872, 450);
+            BackgroundImage = Properties.Resources.istockphoto_2148659111_612x612;
+            BackgroundImageLayout = ImageLayout.Stretch;
+            ClientSize = new Size(1246, 750);
             Controls.Add(comboTicketType);
             Controls.Add(labelTicketType);
             Controls.Add(comboBox1);
@@ -186,6 +219,7 @@
             Controls.Add(label1);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
+            Margin = new Padding(4, 5, 4, 5);
             Name = "TicketForm";
             Text = "Problem Ticket";
             FormClosed += TicketForm_FormClosed;
